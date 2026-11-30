@@ -485,5 +485,8 @@ def estrutura():
 
 
 if __name__ == "__main__":
-    ceu(); agua(); barranco(); estrutura()
+    # barranco.png e estrutura.png do jogo foram redesenhados a mao; barranco()
+    # e estrutura() ficam so como referencia e nao rodam aqui, para nao
+    # sobrescrever as versoes novas.
+    ceu(); agua()
     print("ok")

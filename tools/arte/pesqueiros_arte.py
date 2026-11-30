@@ -424,5 +424,7 @@ def juca():
 
 if __name__ == "__main__":
     ceu_foz(); agua_foz(); barranco_foz(); estrutura_foz(); juca()
-    ceu_arvoredo(); agua_arvoredo(); barranco_arvoredo(); estrutura_arvoredo()
+    # o barranco do Arvoredo foi redesenhado a mao; barranco_arvoredo() fica
+    # so como referencia e nao roda aqui, para nao sobrescrever a versao nova.
+    ceu_arvoredo(); agua_arvoredo(); estrutura_arvoredo()
     print("ok")
