@@ -423,8 +423,10 @@ def juca():
 
 
 if __name__ == "__main__":
-    ceu_foz(); agua_foz(); barranco_foz(); estrutura_foz(); juca()
-    # o barranco do Arvoredo foi redesenhado a mao; barranco_arvoredo() fica
-    # so como referencia e nao roda aqui, para nao sobrescrever a versao nova.
-    ceu_arvoredo(); agua_arvoredo(); estrutura_arvoredo()
+    # o barranco e a estrutura da Foz e do Arvoredo foram redesenhados a mao;
+    # barranco_foz(), estrutura_foz(), barranco_arvoredo() e
+    # estrutura_arvoredo() ficam so como referencia e nao rodam aqui, para nao
+    # sobrescrever as versoes novas.
+    ceu_foz(); agua_foz(); juca()
+    ceu_arvoredo(); agua_arvoredo()
     print("ok")
