@@ -74,6 +74,11 @@ func _rodar() -> void:
 	print("Velho em 1000 lancamentos com forca 90: ", velhos)
 	_ok(velhos > 200, "o Velho morde com forca alta")
 	# captura do Velho, como no testar_fluxo
+	# Daqui em diante salva num arquivo de teste, para conferir o save do fim.
+	p.arquivo_save = "user://teste_save_final.json"
+	if FileAccess.file_exists(p.arquivo_save):
+		DirAccess.remove_absolute(p.arquivo_save)
+	Engine.set_meta(&"sem_save", false)
 	cena.get_node("Jogo/Player").position.x = 572.0
 	await _q(2)
 	Input.action_press(&"espaco"); await _q(20); Input.action_release(&"espaco")
@@ -89,5 +94,14 @@ func _rodar() -> void:
 	await _fechar(cena)
 	var final: bool = _tem_filho(cena, "TelaFinal")
 	_ok(p.velho_pescado and final, "pescou o Velho e a tela final apareceu")
+	# O fim fica salvo: a partida continua com a historia concluida e o Velho
+	# na colecao.
+	p.velho_pescado = false
+	p.colecao.erase(p.NOME_VELHO)
+	_ok(p.carregar(), "o save do fim abre")
+	_ok(p.velho_pescado and p.colecao.has(p.NOME_VELHO), "save do fim: historia concluida e o Velho na colecao")
+	_ok(p.fase == 2 and p.lugares_abertos().size() == 4, "save do fim: da para continuar jogando")
+	_ok(not p._especial_liberado(p.especie(StringName(p.NOME_VELHO))), "o Velho nao morde de novo")
+	DirAccess.remove_absolute(p.arquivo_save)
 	print("FALHAS ", falhas)
 	quit()

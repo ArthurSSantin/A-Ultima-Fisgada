@@ -132,5 +132,8 @@ func _fim_do_jogo() -> void:
 			"O caderno do {avo} está completo, e a casa dele está de pé na beira do açude.",
 			"Aprender a pescar, no fim, era aprender a ficar.",
 		]
+	# Salva o fim: o Velho fica na colecao e a partida segue depois do final,
+	# com a historia concluida, para continuar pescando.
+	Partida.salvar()
 	_saindo = true
 	TelaFinal.mostrar(self, linhas)

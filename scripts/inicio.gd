@@ -41,9 +41,9 @@ var _saindo: bool = false
 func _ready() -> void:
 	get_tree().paused = false
 	_tem_save = Partida.carregar()
-	if Partida.demo_final() and (not _tem_save or Partida.velho_pescado):
-		# Demonstracao do final: toda vez que o menu abre sem partida (ou
-		# depois de ver o final), a historia volta pronta para o Arvoredo.
+	if Partida.demo_final() and not _tem_save:
+		# Demonstracao do final: sem partida, a historia ja abre pronta para o
+		# Arvoredo. Depois do final o save fica, e Novo jogo prepara de novo.
 		Partida.preparar_demo_final()
 		_tem_save = Partida.salvar()
 	if not _tem_save:
@@ -137,7 +137,10 @@ func _texto_do_resumo() -> String:
 	if Partida.velho_pescado:
 		resumo += "  •  história concluída"
 	if Partida.demo_final():
-		resumo += "\nDemonstração do final: Continuar → Arvoredo e lance com força 80 ou mais"
+		if Partida.velho_pescado:
+			resumo += "\nDemonstração do final: Novo jogo prepara o final de novo"
+		else:
+			resumo += "\nDemonstração do final: Continuar → Arvoredo e lance com força 80 ou mais"
 	return resumo
 
 
@@ -267,6 +270,13 @@ func _comecar(_submetido: String) -> void:
 	# Comecar de novo apaga o save: a partida nova so volta a salvar quando
 	# chegar na Fase 2.
 	Partida.apagar_save()
+	if Partida.demo_final():
+		# Na demonstracao, o jogo novo volta pronto para o Arvoredo.
+		Partida.preparar_demo_final()
+		Partida.definir_nome(_campo.text, _campo_avo.text)
+		Partida.salvar()
+		_ir_para(Partida.entrar_em(&"arvoredo"))
+		return
 	Partida.definir_nome(_campo.text, _campo_avo.text)
 	_ir_para(CENA_CASA)
 
